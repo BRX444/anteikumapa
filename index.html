@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANTEIKU · Xtreino de Brawl Stars</title>
+<meta name="description" content="Sorteie modos e mapas do seu xtreino de Brawl Stars no escuro do Anteiku.">
+<meta name="theme-color" content="#070607">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ANTEIKU · Xtreino de Brawl Stars">
+<meta property="og:description" content="Sorteie modos e mapas do seu xtreino de Brawl Stars no escuro do Anteiku.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070607'/%3E%3Cpath d='M6 32 Q32 8 58 32 Q32 56 6 32Z' fill='none' stroke='%23f4f0ea' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23d90f1f'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23070607'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="grin" aria-hidden="true"></div>
+<canvas id="blood" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#inicio" class="logo" aria-label="Anteiku, início">
+    <svg class="cup" viewBox="0 0 44 44" aria-hidden="true">
+      <path class="steam s1" d="M14 15 q-3 -4 0 -7 q3 -3 0 -6"/>
+      <path class="steam s2" d="M22 15 q-3 -4 0 -7 q3 -3 0 -6"/>
+      <path class="steam s3" d="M30 15 q-3 -4 0 -7 q3 -3 0 -6"/>
+      <path d="M8 19h26v8a10 10 0 0 1 -10 10h-6a10 10 0 0 1 -10 -10z"/>
+      <path d="M34 21h3a4.5 4.5 0 0 1 0 9h-3"/>
+    </svg>
+    <span>ANTEIKU</span>
+  </a>
+  <nav class="links" aria-label="Seções">
+    <a href="#sorteio">Sorteio</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#historico">Registro</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="eye-host big" id="eyeHero" aria-hidden="true"></div>
+  <p class="kicker">喫茶 あんていく · XTREINO</p>
+  <h1 class="glitch" data-text="ANTEIKU">ANTEIKU</h1>
+  <p class="sub">Brawl Stars <i>/</i> Modos &amp; Mapas</p>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ============ 01 SORTEIO ============ -->
+<section class="section" id="sorteio">
+  <div class="sec-head reveal">
+    <span class="num">01</span>
+    <h2>O Sorteio</h2>
+    <span class="ghost-kanji" aria-hidden="true">狩り</span>
+    <p>Escolha os modos, sorteie e espere o sangue passar: três mapas ficam de pé nas lacunas.</p>
+  </div>
+
+  <div class="panel stage reveal" id="stage">
+    <div class="eye-host small" id="eyeRoll" aria-hidden="true"></div>
+
+    <div class="filters">
+      <span class="lbl">1 · Escolha até 3 modos</span>
+      <div class="chips" id="filterChips"></div>
+      <div class="pick-tools">
+        <button type="button" class="link-btn" id="selNone">Limpar</button>
+      </div>
+      <p class="hint">Ao marcar um quarto modo, o primeiro que você escolheu é desmarcado.</p>
+    </div>
+
+    <div class="actions">
+      <span class="lbl">2 · Sorteie</span>
+      <button class="btn primary big" id="rollBtn" type="button">Sortear mapas</button>
+      <p class="pool" id="poolInfo"></p>
+    </div>
+
+    <div class="slots" id="slots" aria-live="polite">
+      <div class="slot"></div>
+      <div class="slot"></div>
+      <div class="slot"></div>
+    </div>
+
+    <div class="slot-tools">
+      <button class="btn" id="dlBtn" type="button" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+        <span>Baixar imagem</span>
+      </button>
+    </div>
+
+    <div class="opts">
+      <label class="switch"><input type="checkbox" id="optMap"><i></i><span>Não repetir mapas já sorteados</span></label>
+      <label class="switch"><input type="checkbox" id="optDiff"><i></i><span>Um mapa de cada modo, quando possível</span></label>
+      <label class="switch"><input type="checkbox" id="optSound"><i></i><span>Som</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 CARDÁPIO ============ -->
+<section class="section" id="cardapio">
+  <div class="sec-head reveal">
+    <span class="num">02</span>
+    <h2>O Cardápio</h2>
+    <span class="ghost-kanji" aria-hidden="true">品書き</span>
+    <p>Escolha quais modos e mapas entram no xtreino. Tudo fica salvo neste navegador.</p>
+  </div>
+
+  <div class="panel reveal">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="menu-body" id="menuBody"></div>
+  </div>
+</section>
+
+<!-- ============ 03 REGISTRO ============ -->
+<section class="section" id="historico">
+  <div class="sec-head reveal">
+    <span class="num">03</span>
+    <h2>O Registro</h2>
+    <span class="ghost-kanji" aria-hidden="true">記録</span>
+    <p>Tudo o que já foi sorteado, da mais recente para a mais antiga.</p>
+  </div>
+
+  <div class="panel reveal">
+    <div class="panel-tools">
+      <button class="btn ghost" id="histClear" type="button">Apagar registro</button>
+    </div>
+    <ul class="history" id="history"></ul>
+    <p class="empty" id="histEmpty">O registro está vazio.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-kanji" aria-hidden="true">喰種</div>
+  <p>ANTEIKU · Xtreino de Brawl Stars</p>
+  <p class="fine">Este conteúdo não é afiliado, endossado, patrocinado nem aprovado especificamente pela Supercell, e a Supercell não é responsável por ele. Para mais informações, veja a <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noopener">Política de Conteúdo de Fãs da Supercell</a>. Brawl Stars é marca da Supercell. Tokyo Ghoul é obra de Sui Ishida; este site é um projeto de fã, sem fins lucrativos e sem vínculo com a obra.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
